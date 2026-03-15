@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-us">
+
+<head></head>
+<body>
+  <canvas id="canvas" style="width: 640px; height: 480px;"></canvas>
+  <canvas id="canvasMap"></canvas>
+  <p id="status"></p>
+  <script src="Bitmap.js"  type="module"></script>
+  <script src="app.js" type="module"></script>
+
+  <div style="display: flex;">
+    <div onclick="window.dispatchEvent(new KeyboardEvent('keydown', {'key': 'ArrowLeft'}))" style="cursor: pointer; padding: 10px; border: 1px solid black; margin: 5px;">
+      Left
+    </div>
+    <div onclick="window.dispatchEvent(new KeyboardEvent('keydown', {'key': 'ArrowUp'}))" style="cursor: pointer; padding: 10px; border: 1px solid black; margin: 5px;">
+      Up
+    </div>
+    <div onclick="window.dispatchEvent(new KeyboardEvent('keydown', {'key': 'ArrowRight'}))" style="cursor: pointer; padding: 10px; border: 1px solid black; margin: 5px;">
+      Right
+    </div>  
+    <div onclick="window.dispatchEvent(new KeyboardEvent('keydown', {'key': 'ArrowDown'}))" style="cursor: pointer; padding: 10px; border: 1px solid black; margin: 5px;">
+      Down  
+    </div>
+    
+
+  </div>
+</body>
+
+</html>
