@@ -2,9 +2,18 @@
 #include "../BitmapLibrary/Bitmap.h"
 #include "../BitmapLibrary/Renderer.h"
 #include <cmath>
+#include <iostream>
 
 const int mapWidth  = 96;
 const int mapHeight = 96;
+struct Positon
+{
+    int x, y;
+};
+
+
+std::vector<Positon> spritePositions;
+
 int worldMap[mapWidth][mapHeight] =
 {
   {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
@@ -168,11 +177,19 @@ BitmapBuffer * World::drawMap(double dirX, double dirY){
     this->pRendererMap->setStrokeColor(Pixel::RED);
     this->pRendererMap->drawLine(posX * 2, posY * 2, posX * 2 + dirX * 16, posY * 2 + dirY *16);
 
+    for(int i = 0; i < spritePositions.size(); i++){
+        int rayX = spritePositions[i].x;
+        int rayY = spritePositions[i].y;
+        this->pRendererMap->setStrokeColor(Pixel::YELLOW);
+        this->pRendererMap->drawLine(posX * 2, posY * 2, rayX * 2 + 4, rayY * 2 + 4);
+    }
+
     return this->pImgMap;
 }
 
 BitmapBuffer *World::drawScene(double dirX, double dirY, double planeX, double planeY)
 {
+    spritePositions.clear();
     // double posX = 22, posY = 12;  //x and y start position
     // double dirX = -1, dirY = 0; //initial direction vector
     // let planeX = 0;
@@ -275,6 +292,10 @@ BitmapBuffer *World::drawScene(double dirX, double dirY, double planeX, double p
             if (worldMap[mapX][mapY] > 0)
                 hit = 1;
         }
+        Positon p;
+        p.x = mapX;
+        p.y = mapY;
+        spritePositions.push_back(p);
 
         // Calculate distance projected on camera direction. This is the shortest distance from the point where the wall is
         // hit to the camera plane. Euclidean to center camera point would give fisheye effect!
@@ -332,11 +353,12 @@ BitmapBuffer *World::drawScene(double dirX, double dirY, double planeX, double p
         }
 
         // give x and y sides different brightness
-        double value = ((double)h) / lineHeight * 0.2; // make distant walls darker
+        double value = ((double)h) / lineHeight * 0.5; // make distant walls darker
+        value = round(value / 4);
         value = fmin(4.0, value);
         value = fmax(1.0, value);
         // if(side == 1) {color = color / 2;}
-        color = color / 1.2; // make distant walls darker
+        // color = color / 1.2; // make distant walls darker
         color = color / value; // make distant walls darker
 
         // draw the pixels of the stripe as a vertical line
