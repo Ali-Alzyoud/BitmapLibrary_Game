@@ -16,6 +16,9 @@ let dirX =  -1;
 let dirY = 0;
 let angle = Math.PI;
 
+let bitmapOverlay = new BitmapBuffer(320, 240, Pixel.TRANSPARENT);
+const rendererOverlay = new Renderer(bitmapOverlay);
+
 // const response = await fetch('./sample_p6.ppm');
 // const buffer = await response.arrayBuffer();
 // const bytes = new Uint8Array(buffer);
@@ -33,16 +36,15 @@ let angle = Math.PI;
 let x1 = -1, y1 = -1;
 canvas.addEventListener("mousemove", e => {
   // if(Date.now() - time < 200) return;
-  const renderer = new Renderer(bitmap);
-  renderer.setStrokeColor(Pixel.RED);
-  renderer.setLineWidth(5);
+  rendererOverlay.setStrokeColor(Pixel.WHITE);
+  rendererOverlay.setLineWidth(5);
   time = Date.now();
   const rect = canvas.getBoundingClientRect();
   const x2 = Math.floor((e.clientX - rect.left) / (rect.right - rect.left) * canvas.width);
   const y2 = Math.floor((e.clientY - rect.top) / (rect.bottom - rect.top) * canvas.height);
 
   if(x1 !== -1 && y1 !== -1){
-    renderer.drawLine(x1, y1, x2, y2);
+    rendererOverlay.drawLine(x1, y1, x2, y2);
   }
 
   x1 = x2;
@@ -53,27 +55,25 @@ canvas.addEventListener("mousemove", e => {
 })
 
 canvas.addEventListener("click", e => {
-  const renderer = new Renderer(bitmap);
-  renderer.setStrokeColor(new Pixel(
+  rendererOverlay.setStrokeColor(new Pixel(
     Math.ceil(Math.random() * 255),
     Math.ceil(Math.random() * 255),
     Math.ceil(Math.random() * 255)));
 
   const rect = canvas.getBoundingClientRect();
-  const x = Math.floor(e.clientX - rect.left);
-  const y = Math.floor(e.clientY - rect.top);
-  renderer.drawCircle(x, y, 40);
+  const x2 = Math.floor((e.clientX - rect.left) / (rect.right - rect.left) * canvas.width);
+  const y2 = Math.floor((e.clientY - rect.top) / (rect.bottom - rect.top) * canvas.height);
+  rendererOverlay.drawCircle(x2, y2, 40);
   updateCanvas();
 })
 
-canvas.addEventListener("dblclick", e => {
-  const renderer = new Renderer(bitmap);
-  const rect = canvas.getBoundingClientRect();
-  const x = Math.floor(e.clientX - rect.left);
-  const y = Math.floor(e.clientY - rect.top);
-  renderer.fillBitmap(bitmap.resize(200, 200, BITMAP_RESIZE_OPTION.NEAREST_NEIGHBOR.value), x - 100, y - 100);
-  updateCanvas();
-})
+// canvas.addEventListener("dblclick", e => {
+//   const rect = canvas.getBoundingClientRect();
+//   const x2 = Math.floor((e.clientX - rect.left) / (rect.right - rect.left) * canvas.width);
+//   const y2 = Math.floor((e.clientY - rect.top) / (rect.bottom - rect.top) * canvas.height);
+//   rendererOverlay.fillBitmap(bitmapOverlay.resize(200, 200, BITMAP_RESIZE_OPTION.NEAREST_NEIGHBOR.value), x2 - 100, y2 - 100);
+//   updateCanvas();
+// })
 
 
 function animate(angleIncrease) {
@@ -159,6 +159,9 @@ let rgba = null
 function updateCanvas() {
   // const bitmap = instance.drawScene(xPlayer, yPlayer, xCam, yCam);
   let bitmap = WorldInstance.drawScene(dirX, dirY, planeX, planeY);
+  let renderer = new Renderer(bitmap);
+  renderer.drawBitmap(bitmapOverlay, 0, 0);
+  renderer.delete();
   const ptr = bitmap.getBuffer();
   rgba = new Uint8ClampedArray(ptr, bitmap.getWidth() * bitmap.getHeight() * 4);
   canvas.width = bitmap.getWidth();

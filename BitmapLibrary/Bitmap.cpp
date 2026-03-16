@@ -20,10 +20,18 @@ BitmapBuffer::BitmapBuffer(unsigned int width, unsigned int height, Pixel color)
     _height = height;
     _data = (unsigned char *)malloc(_dataSize);
 
-    uint32_t *p32 = (uint32_t *)_data;
-    for (size_t i = 0; i < width * height; i++)
+    // uint32_t *p32 = (uint32_t *)_data;
+    // for (size_t i = 0; i < width * height; i++)
+    // {
+    //     p32[i] = color.To32();
+    // }
+
+     for (UINT y = 0; y < this->_height; y++)
     {
-        p32[i] = color.To32();
+        for (UINT x = 0; x < this->_width; x++)
+        {
+            this->setPixel(x, y, color);
+        }
     }
 }
 
@@ -98,6 +106,7 @@ Pixel BitmapBuffer::getPixel(UINT x, UINT y) const
     pixel.r = _data[index];
     pixel.g = _data[index+1];
     pixel.b = _data[index+2];
+    pixel.a = _data[index+3];
 
     return pixel;
 }
@@ -111,7 +120,7 @@ void BitmapBuffer::setPixel(UINT x, UINT y, Pixel pixel, UINT width){
         _data[index] = pixel.r;
         _data[index+1] = pixel.g;
         _data[index+2] = pixel.b;
-        _data[index+3] = 0xff;
+        _data[index+3] = pixel.a;
     }
     else{
         int start = -(int)(width / 2);
@@ -130,7 +139,7 @@ void BitmapBuffer::setPixel(UINT x, UINT y, Pixel pixel, UINT width){
                 _data[index] = pixel.r;
                 _data[index + 1] = pixel.g;
                 _data[index + 2] = pixel.b;
-                _data[index + 3] = 0xff;
+                _data[index + 3] = pixel.a;
             }
         }
     }

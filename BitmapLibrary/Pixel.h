@@ -22,6 +22,7 @@ class Pixel
     Pixel operator/(const int);
     static const Pixel RED;
     static const Pixel GREEN;
+    static const Pixel TRANSPARENT;
     static const Pixel BLUE;
     static const Pixel BLACK;
     static const Pixel YELLOW;

@@ -26,6 +26,7 @@ public:
 
     void fillRect(UINT x, UINT y, UINT width, UINT height);
     void fillBitmap(BitmapBuffer*, UINT x, UINT y);
+    void drawBitmap(BitmapBuffer*, UINT x, UINT y);
     void drawLine(UINT x1, UINT y1, UINT x2, UINT y2);
     void drawCircle(UINT x, UINT y, UINT r);
 

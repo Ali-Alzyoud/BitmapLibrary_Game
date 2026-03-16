@@ -63,6 +63,7 @@ EMSCRIPTEN_BINDINGS(bitmap_buffer)
       // Static color constants
       .class_property("RED", &Pixel::RED)
       .class_property("GREEN", &Pixel::GREEN)
+      .class_property("TRANSPARENT", &Pixel::TRANSPARENT)
       .class_property("BLUE", &Pixel::BLUE)
       .class_property("BLACK", &Pixel::BLACK)
       .class_property("YELLOW", &Pixel::YELLOW)
@@ -85,6 +86,7 @@ EMSCRIPTEN_BINDINGS(bitmap_buffer)
       .function("getLineWidth", &Renderer::getLineWidth)
       .function("fillRect", &Renderer::fillRect)
       .function("fillBitmap", &Renderer::fillBitmap, allow_raw_pointers())
+      .function("drawBitmap", &Renderer::drawBitmap, allow_raw_pointers())
       .function("drawLine", &Renderer::drawLine)
       .function("drawCircle", &Renderer::drawCircle);
 

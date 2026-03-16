@@ -61,11 +61,11 @@ void Renderer::fillRect(UINT x, UINT y, UINT width, UINT height)
 
 void Renderer::fillBitmap(BitmapBuffer *bmp, UINT x, UINT y){
 
-    UINT xmin = x = std::min(x, this->_buffer->getWidth());
-    UINT xmax = x = std::min(x + bmp->getWidth(), this->_buffer->getWidth());
+    UINT xmin = std::min(x, this->_buffer->getWidth());
+    UINT xmax = std::min(x + bmp->getWidth(), this->_buffer->getWidth());
 
-    UINT ymin = x = std::min(y, this->_buffer->getHeight());
-    UINT ymax = x = std::min(y + bmp->getHeight(), this->_buffer->getHeight());
+    UINT ymin = std::min(y, this->_buffer->getHeight());
+    UINT ymax = std::min(y + bmp->getHeight(), this->_buffer->getHeight());
 
     for (UINT h = ymin; h < ymax; h++)
     {
@@ -73,6 +73,32 @@ void Renderer::fillBitmap(BitmapBuffer *bmp, UINT x, UINT y){
         {
             //ali.m replace with filling rows
             this->_buffer->setPixel(w, h, bmp->getPixel(w-xmin, h-ymin));
+        }
+    }
+}
+
+
+void Renderer::drawBitmap(BitmapBuffer *bmp, UINT x, UINT y) {
+    UINT xmin = std::min(x, this->_buffer->getWidth());
+    UINT xmax = std::min(x + bmp->getWidth(), this->_buffer->getWidth());
+
+    UINT ymin = std::min(y, this->_buffer->getHeight());
+    UINT ymax = std::min(y + bmp->getHeight(), this->_buffer->getHeight());
+
+    for (UINT h = ymin; h < ymax; h++) {
+        for (UINT w = xmin; w < xmax; w++) {
+            Pixel pOriginal = this->_buffer->getPixel(w, h);
+            Pixel pBitmap = bmp->getPixel(w - xmin, h - ymin);
+
+            float alpha = (float)pBitmap.a / 255.0f;
+            float alphaInverse = 1.0f - alpha;
+
+
+            pOriginal.r = (int)fmax(fmin((pBitmap.r * alpha + pOriginal.r * alphaInverse), 255.0f), 0.0f);
+            pOriginal.g = (int)fmax(fmin((pBitmap.g * alpha + pOriginal.g * alphaInverse), 255.0f), 0.0f);
+            pOriginal.b = (int)fmax(fmin((pBitmap.b * alpha + pOriginal.b * alphaInverse), 255.0f), 0.0f);
+
+            this->_buffer->setPixel(w, h, pOriginal);
         }
     }
 }

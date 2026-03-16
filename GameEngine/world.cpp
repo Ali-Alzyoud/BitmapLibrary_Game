@@ -353,13 +353,20 @@ BitmapBuffer *World::drawScene(double dirX, double dirY, double planeX, double p
         }
 
         // give x and y sides different brightness
-        double value = ((double)h) / lineHeight * 0.5; // make distant walls darker
-        value = round(value / 4);
-        value = fmin(4.0, value);
-        value = fmax(1.0, value);
+        // double value = ((double)lineHeight) / h; // close = large slice = bright, far = small slice = dark
+        // value = fmin(4.0, value);
+        // value = fmax(1.0, value);
+        // color = color / value;
         // if(side == 1) {color = color / 2;}
         // color = color / 1.2; // make distant walls darker
-        color = color / value; // make distant walls darker
+
+        float brightness = (float)lineHeight / (float)h * 10; // 0.0 (far) → 1.0 (fills screen)
+        brightness = fmin(1.0, brightness);
+        brightness = fmax(0.1, brightness); // clamp so far walls don't go fully black
+
+        color.r = (uint8_t)(color.r * brightness);
+        color.g = (uint8_t)(color.g * brightness);
+        color.b = (uint8_t)(color.b * brightness);
 
         // draw the pixels of the stripe as a vertical line
         this->pRenderer->setStrokeColor(color);
